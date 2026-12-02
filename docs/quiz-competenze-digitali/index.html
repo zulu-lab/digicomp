@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Vero o Falso – Competenze digitali di base</title>
+  <meta name="description" content="Quiz di autovalutazione Vero/Falso sulle competenze digitali di base: 30 domande casuali estratte da una banca di 120.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="testata">
+    <p class="sopratitolo">Competenze digitali – Corso base</p>
+    <h1>Quiz Vero o Falso</h1>
+  </header>
+
+  <main id="app">
+
+    <!-- ───────── Schermata iniziale ───────── -->
+    <section id="schermata-start" class="schermata attiva" aria-labelledby="titolo-start">
+      <div class="scheda">
+        <h2 id="titolo-start">Metti alla prova le tue competenze digitali</h2>
+        <p>A ogni avvio ricevi <strong><span class="js-num-domande">30</span> affermazioni</strong> estratte a caso da una banca di
+          <strong><span class="js-tot-domande">120</span></strong>. Per ognuna scegli se è <strong>Vero</strong> o <strong>Falso</strong>.</p>
+
+        <ul class="info">
+          <li><span aria-hidden="true">🎲</span><span>Domande sempre diverse, distribuite su tutti gli argomenti</span></li>
+          <li><span aria-hidden="true">✅</span><span>Superi il test con almeno <strong><span class="js-soglia">18</span> risposte corrette</strong></span></li>
+          <li><span aria-hidden="true">📝</span><span>Alla fine vedi la correzione con le spiegazioni</span></li>
+          <li class="solo-tastiera"><span aria-hidden="true">⌨️</span><span>Da tastiera: <kbd>V</kbd> vero, <kbd>F</kbd> falso, frecce per spostarti</span></li>
+        </ul>
+
+        <label for="nome" class="etichetta">Nome e cognome <span class="facoltativo">(facoltativo)</span></label>
+        <input type="text" id="nome" autocomplete="name" maxlength="60" placeholder="Es. Mario Rossi">
+
+        <button type="button" id="btn-start" class="btn btn-primario btn-grande">Start</button>
+      </div>
+
+      <details class="scheda argomenti">
+        <summary>Argomenti del quiz</summary>
+        <ul id="lista-argomenti"></ul>
+      </details>
+    </section>
+
+    <!-- ───────── Schermata domande ───────── -->
+    <section id="schermata-quiz" class="schermata" aria-labelledby="testo-domanda">
+      <div class="avanzamento">
+        <div class="avanzamento-testo">
+          <span id="contatore">Domanda 1 di 30</span>
+          <span id="risposte-date">0 risposte date</span>
+        </div>
+        <div class="barra" role="progressbar" aria-label="Risposte date" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+          <div class="barra-riempimento" id="barra"></div>
+        </div>
+      </div>
+
+      <div class="scheda domanda" aria-live="polite">
+        <p class="categoria" id="categoria"></p>
+        <h2 id="testo-domanda" tabindex="-1"></h2>
+
+        <div class="scelte" role="group" aria-label="Scegli la risposta">
+          <button type="button" class="btn-scelta vero" data-valore="true" aria-pressed="false">
+            <span class="icona" aria-hidden="true">✔</span> Vero
+          </button>
+          <button type="button" class="btn-scelta falso" data-valore="false" aria-pressed="false">
+            <span class="icona" aria-hidden="true">✖</span> Falso
+          </button>
+        </div>
+      </div>
+
+      <nav class="navigazione" aria-label="Navigazione tra le domande">
+        <button type="button" id="btn-indietro" class="btn btn-secondario">← Indietro</button>
+        <button type="button" id="btn-avanti" class="btn btn-secondario">Avanti →</button>
+        <button type="button" id="btn-consegna" class="btn btn-primario">Consegna</button>
+      </nav>
+
+      <div id="avviso-consegna" class="scheda avviso" hidden role="alertdialog" aria-labelledby="avviso-testo">
+        <p id="avviso-testo"></p>
+        <div class="avviso-azioni">
+          <button type="button" id="btn-torna" class="btn btn-secondario">Torna alle domande</button>
+          <button type="button" id="btn-conferma" class="btn btn-primario">Consegna comunque</button>
+        </div>
+      </div>
+
+      <div class="mappa-contenitore">
+        <p class="mappa-titolo">Vai alla domanda:</p>
+        <ol class="mappa" id="mappa"></ol>
+      </div>
+    </section>
+
+    <!-- ───────── Schermata risultati ───────── -->
+    <section id="schermata-risultati" class="schermata" aria-labelledby="titolo-risultati">
+      <div class="scheda risultato">
+        <h2 id="titolo-risultati">Risultato</h2>
+        <p id="candidato" class="candidato"></p>
+        <p class="punteggio"><span id="punteggio">0</span><span class="su">/<span class="js-num-domande">30</span></span></p>
+        <p id="esito" class="esito"></p>
+        <dl class="dettagli">
+          <div><dt>Corrette</dt><dd id="n-corrette">0</dd></div>
+          <div><dt>Errate</dt><dd id="n-errate">0</dd></div>
+          <div><dt>Senza risposta</dt><dd id="n-vuote">0</dd></div>
+          <div><dt>Tempo</dt><dd id="tempo">—</dd></div>
+        </dl>
+        <div class="azioni">
+          <button type="button" id="btn-nuovo" class="btn btn-primario">Nuovo test</button>
+          <button type="button" id="btn-stampa" class="btn btn-secondario">Stampa risultato</button>
+        </div>
+      </div>
+
+      <div class="correzione-testata">
+        <h2>Correzione</h2>
+        <label class="filtro">
+          <input type="checkbox" id="solo-errori"> Mostra solo errori
+        </label>
+      </div>
+      <ol id="correzione" class="correzione"></ol>
+    </section>
+
+  </main>
+
+  <footer class="piede">
+    <p>Quiz di autovalutazione · Competenze digitali di base</p>
+  </footer>
+
+  <script src="domande.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
