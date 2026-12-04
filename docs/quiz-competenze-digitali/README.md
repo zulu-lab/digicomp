@@ -67,7 +67,7 @@ All'inizio di `app.js` si trovano le impostazioni:
 ```js
 const CONFIG = {
   numeroDomande: 30,              // domande estratte a ogni avvio
-  sogliaSuperamento: 18,          // risposte corrette per superare il test
+  sogliaSuperamento: 26,          // risposte corrette per superare il test (max 4 errori)
   distribuzioneEquilibrata: true, // estrazione bilanciata tra le aree
   avanzamentoAutomatico: true     // passa alla domanda successiva dopo la risposta
 };

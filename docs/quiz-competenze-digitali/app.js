@@ -8,7 +8,7 @@
   /* ───────── Impostazioni (modificabili) ───────── */
   const CONFIG = {
     numeroDomande: 30,          // domande estratte a ogni avvio
-    sogliaSuperamento: 18,      // risposte corrette necessarie per superare il test
+    sogliaSuperamento: 26,      // risposte corrette necessarie per superare il test (30 - 26 = massimo 4 errori)
     distribuzioneEquilibrata: true, // true = estrae domande da tutte le aree in modo bilanciato
     avanzamentoAutomatico: true // true = dopo la risposta passa da solo alla domanda successiva
   };
