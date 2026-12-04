@@ -1,13 +1,13 @@
 # Quiz Vero o Falso – Competenze digitali di base
 
 Quiz di autovalutazione per corsi di **competenze digitali di base**.
-La banca contiene **120 affermazioni**: ogni volta che si preme **Start** il quiz ne estrae **30 a caso**, e il candidato risponde **Vero** o **Falso**.
+La banca contiene **170 affermazioni**: ogni volta che si preme **Start** il quiz ne estrae **30 a caso**, e il candidato risponde **Vero** o **Falso**.
 
 Funziona direttamente nel browser, senza installare nulla e senza librerie esterne: è pronto da pubblicare gratis con **GitHub Pages**.
 
 ## Caratteristiche
 
-- 120 domande Vero/Falso suddivise in 8 aree (15 domande per area):
+- 170 domande Vero/Falso suddivise in 8 aree (21-22 domande per area):
   1. Il computer: hardware e software
   2. Sistema operativo, file e cartelle
   3. Internet e navigazione web
@@ -31,7 +31,7 @@ Funziona direttamente nel browser, senza installare nulla e senza librerie ester
 | `index.html`  | La pagina del quiz                                    |
 | `style.css`   | L'aspetto grafico                                     |
 | `app.js`      | Il funzionamento (estrazione, punteggio, correzione)  |
-| `domande.js`  | La banca delle 120 domande                            |
+| `domande.js`  | La banca delle 170 domande                            |
 
 ## Pubblicazione su GitHub Pages
 
